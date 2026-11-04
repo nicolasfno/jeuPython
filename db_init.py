@@ -1,6 +1,6 @@
 #set-up de la base de donnees
 from pymongo import MongoClient
-
+from utils import COL_CHARACTERS, COL_MONSTERS, COL_SCORES
 #connecter notre base
 client = MongoClient("mongodb://localhost:27017/")
 db = client["jeu_cli"]

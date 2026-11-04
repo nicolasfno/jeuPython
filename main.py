@@ -54,7 +54,7 @@ def afficher_scores(scores):
     else:
         i = 1
         for s in scores:
-            print(f"{i}. {s['username']} : {s['vagues']} vagues")
+            print(f"{i}. {s.get('username', 'Inconnu')} : {s.get('vagues', s.get('score', 0))} vagues")
             i += 1
 
     input("appuie sur entree pour retour au menu...")
