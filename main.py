@@ -48,6 +48,7 @@ def choix_est_valide(choix):
 #   afficher le tableau des scores
 def afficher_scores(scores):
     print("=== TABLEAU DES SCORES ===")
+    
     if not scores:
         print("pour le moment il n'y a pas de scores.")
     else:
@@ -58,19 +59,18 @@ def afficher_scores(scores):
 
     input("appuie sur entree pour retour au menu...")
 
-def voir_tableau_scores():
-    scores = utils.get_scores()
-    afficher_scores(scores)
-    retour_menu()
 
-# afficher erreur_choix
-    #   afficher message d'erreur si le choix n'est pas valide
-def _erreur_choix():
-    print("Choix invalide. Veuillez reessayer.")
+#   voir_tableau_scores
+    #   Récupérer les scores via utils.get_scores()
+    #   Appeler afficher_scores(scores)
+    
+#def voir_tableau_scores():
+ #   scores = utils.get_scores()
+  #  afficher_scores(scores)
+   # retour_menu()
 
 #retour_menu
     #   afficher message de retour au menu
-
 def retour_menu():
     print("appuier sur entree pour retour au menu...")
 
@@ -81,17 +81,18 @@ def retour_menu():
         #Lancer game.lancer_partie()
         #   Renvoyer Vrai
     #   SINON SI choix == "2" :
-        #   Lancer afficher_scores()
+        #   Appeler voir_tableau_scores()
         #   Renvoyer Vrai
     #   SINON SI choix == "3" :
         #   Afficher "Au revoir !"
         #   Renvoyer Faux
+
 def executer_choix(choix):
     if choix == "1":
         game.lancer_partie()
         return True
     elif choix == "2":
-        afficher_scores()
+        afficher_scores(utils.get_scores())
         return True
     elif choix == "3":
         print("Au revoir !")
