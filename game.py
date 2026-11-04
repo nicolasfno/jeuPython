@@ -39,7 +39,7 @@ def choisir_hero():
 def generer_monstre():
     monstres_db = utils.get_monsters()
     data = random.choice(monstres_db)
-    return Monstre(data["name"], data["hp"], data["attack"], data["defense"])
+    return Monstre(data["name"], data["attack"], data["defense"], data["hp"])
 
 # afficher_attaque(attaquant, defenseur)
     # afficher qui attaque qui et les degats infliges
@@ -87,8 +87,8 @@ def combattre_monstre(hero, monstre):
     while hero.est_vivant() and monstre.est_vivant():
         executer_tour(hero, monstre)
 
-        if not monstre.est_vivant():
-            break
+        if monstre.est_vivant():
+            executer_tour(monstre, hero)
 
 # afficher_debut_partie(username, hero)
     # afficher message de bienvenue avec pseudo et heros
@@ -106,7 +106,7 @@ def afficher_game_over(vagues):
     print("GAME OVER ! Ton heros est mort.")
     print(f"Tu as survecu a {vagues} vague(s).")
     print("#" * 30)
-    input("\n Appuie sur Entree pour revenir au menu...")
+    input("\nAppuie sur Entree pour revenir au menu...")
 
 # lancer_partie
     # demander un username valide

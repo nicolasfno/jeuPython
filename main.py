@@ -46,10 +46,8 @@ def choix_est_valide(choix):
     #   Attendre appui sur entrée pour pause
 
 #   afficher le tableau des scores
-def afficher_scores():
-    scores = utils.get_scores()
+def afficher_scores(scores):
     print("=== TABLEAU DES SCORES ===")
-
     if not scores:
         print("pour le moment il n'y a pas de scores.")
     else:
@@ -59,6 +57,23 @@ def afficher_scores():
             i += 1
 
     input("appuie sur entree pour retour au menu...")
+
+def voir_tableau_scores():
+    scores = utils.get_scores()
+    afficher_scores(scores)
+    retour_menu()
+
+# afficher erreur_choix
+    #   afficher message d'erreur si le choix n'est pas valide
+def _erreur_choix():
+    print("Choix invalide. Veuillez reessayer.")
+
+#retour_menu
+    #   afficher message de retour au menu
+
+def retour_menu():
+    print("appuier sur entree pour retour au menu...")
+
 
 
 #   executer_choix(choix) de l'utilisateur
@@ -71,8 +86,6 @@ def afficher_scores():
     #   SINON SI choix == "3" :
         #   Afficher "Au revoir !"
         #   Renvoyer Faux
-
-
 def executer_choix(choix):
     if choix == "1":
         game.lancer_partie()
