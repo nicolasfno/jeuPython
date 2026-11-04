@@ -87,13 +87,13 @@ def executer_choix(choix):
 
 # Fonction menu
     # continuer = Vrai
-        #   TANT QUE continuer est Vrai :
+        #   Tant que continuer est Vrai :
             #   Appeler afficher_menu()
             #   choix = demander_choix()
-        #SI NON choix_est_valide(choix) :
-            #Afficher message d'erreur
-            #Recommencer la boucle
-        #continuer = executer_choix(choix)
+            #Si non choix_est_valide(choix) :
+                #Afficher message d'erreur
+                #Recommencer la boucle
+            #continuer = executer_choix(choix)
 
 def menu():
     continuer = True

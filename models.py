@@ -22,7 +22,7 @@ class Entite:
     def est_vivant(self):
         return self.hp > 0
 
-# subir_degats(degats)
+    # subir_degats(degats)
         # soustraire les degats aux pv actuels
         # si les pv tombent sous zero les remettre a zero
     #   diminuer les pv selon les degats recus
@@ -31,17 +31,17 @@ class Entite:
         if self.hp < 0:
             self.hp =0
 
-# attaquer(cible)
+    # attaquer(cible)
         # infliger les points d'attaque a la cible
     #   faire des degats a une autre entite
-    def attack(self, cible):
+    def attaquer(self, cible):
         cible.subir_degats(self.attack)
 
 
 
 class Hero(Entite):
 
-        # __init__(nom, pv_max, attaque, vitesse)
+    # __init__(nom, pv_max, attaque, vitesse)
         # appeler le constructeur de la classe parente Entite
     #   creer un heros avec les stats de base
     

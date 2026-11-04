@@ -3,7 +3,7 @@ from pymongo import MongoClient
 
 #connecter notre base
 client = MongoClient("mongodb://localhost:27017/")
-db = client["rpg_game"]
+db = client["jeu_cli"]
 
 COL_CHARACTERS = "characters"
 COL_MONSTERS = "monsters"

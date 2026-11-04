@@ -3,7 +3,7 @@
 import random
 import time
 import utils
-#from models import Hero, Monstre
+from models import Hero, Monstre
 
 # afficher_liste_heros(heros_db)
     # parcourir la liste des heros
@@ -12,7 +12,7 @@ import utils
 def afficher_liste_heros(heros_db):
     print("\n--- CHOISIS TON HEROS ---")
     for i, h in enumerate(heros_db, 1):
-        print(f"{i}. {h['nom']} (PV: {h['pv_max']} | ATQ: {h['attaque']} | VIT: {h['vitesse']})")
+        print(f"{i}. {h['name']} (PV: {h['hp']} | ATQ: {h['attack']} | DEF: {h['defense']})")
 
 # choisir_hero
     # recuperer la liste des heros depuis mongodb
@@ -29,7 +29,7 @@ def choisir_hero():
         choix = input("Choix invalide, recommence : ")
 
     donnees = heros_db[int(choix) - 1]
-    return Hero(donnees["nom"], donnees["pv_max"], donnees["attaque"], donnees["vitesse"])
+    return Hero(donnees["name"], donnees["attack"], donnees["defense"], donnees["hp"])
 
 # generer_monstre
     # recuperer la liste des monstres depuis mongodb
@@ -39,15 +39,15 @@ def choisir_hero():
 def generer_monstre():
     monstres_db = utils.get_monsters()
     data = random.choice(monstres_db)
-    return Monstre(data["nom"], data["pv_max"], data["attaque"], data["vitesse"])
+    return Monstre(data["name"], data["hp"], data["attack"], data["defense"])
 
 # afficher_attaque(attaquant, defenseur)
     # afficher qui attaque qui et les degats infliges
     # afficher les pv restants du defenseur
 #   afficher le resume du coup porte
 def afficher_attaque(attaquant, defenseur):
-    print(f"{attaquant.nom} attaque {defenseur.nom} et inflige {attaquant.attaque} degats !")
-    print(f"Il reste {defenseur.pv}/{defenseur.pv_max} PV a {defenseur.nom}.")
+    print(f"{attaquant.name} attaque {defenseur.name} et inflige {attaquant.attack} degats !")
+    print(f"Il reste {defenseur.hp}/{defenseur.hp_max} PV a {defenseur.name}.")
 
 # executer_tour(attaquant, defenseur)
     # pause de une seconde avec sleep
@@ -66,7 +66,7 @@ def executer_tour(attaquant, defenseur):
 def afficher_debut_vague(numero_vague, monstre):
     print("\n" + "=" * 30)
     print(f"--- VAGUE {numero_vague} ---")
-    print(f"Un {monstre.nom} sauvage apparait ! (PV: {monstre.pv})")
+    print(f"Un {monstre.name} sauvage apparait ! (PV: {monstre.hp})")
     print("=" * 30)
 
 # afficher_victoire_vague(hero, monstre)
@@ -74,8 +74,8 @@ def afficher_debut_vague(numero_vague, monstre):
     # afficher les pv restants du heros
 #   annoncer la victoire de la vague
 def afficher_victoire_vague(hero, monstre):
-    print(f"\n{monstre.nom} est vaincu !")
-    print(f"Ton heros a encore {hero.pv}/{hero.pv_max} PV.")
+    print(f"\n{monstre.name} est vaincu !")
+    print(f"Ton heros a encore {hero.hp}/{hero.hp_max} PV.")
 
 # combattre_monstre(hero, monstre)
     # tant que hero et monstre sont vivants
@@ -85,21 +85,16 @@ def afficher_victoire_vague(hero, monstre):
 #   boucle du combat jusqu'a la mort d'un des deux
 def combattre_monstre(hero, monstre):
     while hero.est_vivant() and monstre.est_vivant():
-        if hero.vitesse >= monstre.vitesse:
-            premier, second = hero, monstre
-        else:
-            premier, second = monstre, hero
+        executer_tour(hero, monstre)
 
-        executer_tour(premier, second)
-
-        if second.est_vivant():
-            executer_tour(second, premier)
+        if not monstre.est_vivant():
+            break
 
 # afficher_debut_partie(username, hero)
     # afficher message de bienvenue avec pseudo et heros
 #   afficher l'accueil de la partie
 def afficher_debut_partie(username, hero):
-    print(f"\nBienvenue {username} ! Tu joues la classe {hero.nom}.")
+    print(f"\nBienvenue {username} ! Tu joues la classe {hero.name}.")
 
 # afficher_game_over(vagues)
     # afficher ecran de game over
@@ -111,7 +106,7 @@ def afficher_game_over(vagues):
     print("GAME OVER ! Ton heros est mort.")
     print(f"Tu as survecu a {vagues} vague(s).")
     print("#" * 30)
-    input("\nAppuie sur Entree pour revenir au menu...")
+    input("\n Appuie sur Entree pour revenir au menu...")
 
 # lancer_partie
     # demander un username valide
