@@ -59,16 +59,7 @@ def afficher_scores(scores):
 
     input("appuie sur entree pour retour au menu...")
 
-
-#   voir_tableau_scores
-    #   Récupérer les scores via utils.get_scores()
-    #   Appeler afficher_scores(scores)
     
-#def voir_tableau_scores():
- #   scores = utils.get_scores()
-  #  afficher_scores(scores)
-   # retour_menu()
-
 #retour_menu
     #   afficher message de retour au menu
 def retour_menu():
