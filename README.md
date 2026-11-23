@@ -1,3 +1,5 @@
+#   1er semaine
+
 #   au lancement arriver sur un menu avec 3 choix 
     #   verifier si la db repond bien 
     #   lancer une partie 
@@ -46,3 +48,9 @@
 
 
 
+## 2éme semaine du 23/11
+
+
+    #   implementer loot
+    #   inventaire
+    #   sauvegarde

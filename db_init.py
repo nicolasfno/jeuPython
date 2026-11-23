@@ -1,51 +1,42 @@
-#set-up de la base de donnees
-from pymongo import MongoClient
-from utils import COL_CHARACTERS, COL_MONSTERS, COL_SCORES
-#connecter notre base
-client = MongoClient("mongodb://localhost:27017/")
-db = client["jeu_cli"]
+import os
+import pymongo
 
-COL_CHARACTERS = "characters"
-COL_MONSTERS = "monsters"
-COL_SCORES = "scores"
-
-PERSONNAGES = [
-    {"name": "Ichigo Kurosaki", "attack": 22, "defense": 8, "hp": 110, "vitesse":20},
-    {"name": "Rukia Kuchiki", "attack": 18, "defense": 7, "hp": 85, "vitesse":16},
-    {"name": "Byakuya Kuchiki", "attack": 21, "defense": 11, "hp": 95, "vitesse":22},
-    {"name": "Toshiro Hitsugaya", "attack": 19, "defense": 9, "hp": 90, "vitesse":18},
-    {"name": "Kenpachi Zaraki", "attack": 26, "defense": 14, "hp": 140, "vitesse":10},
-    {"name": "Yoruichi Shihoin", "attack": 23, "defense": 6, "hp": 80, "vitesse":28},
-    {"name": "Renji Abarai", "attack": 20, "defense": 10, "hp": 105, "vitesse":14},
-    {"name": "Kisuke Urahara", "attack": 20, "defense": 12, "hp": 95, "vitesse":21},
-    {"name": "Shunsui Kyoraku", "attack": 22, "defense": 10, "hp": 100, "vitesse":19},
-    {"name": "Uryu Ishida", "attack": 21, "defense": 6, "hp": 85, "vitesse":23}
+# Dictionnaire des personnages et leurs statistiques
+CharacterList = [ 
+    {"name" : "Guerrier", "hp" : 100, "defense" : 10, "attack" : 15 },
+    {"name": "Mage", "hp" : 80, "defense": 5, "attack" : 20 },
+    {"name" : "Archer", "hp" : 90, "defense": 7, "attack" : 18},
+    {"name" : "Voleur", "hp" : 85, "defense": 8, "attack" : 22},
+    {"name" : "Paladin", "hp" : 110, "defense": 12, "attack" : 14},
+    {"name" : "Sorcier", "hp" : 70, "defense": 3, "attack" : 25},
+    {"name" : "Chevalier", "hp" : 120,"defense": 15, "attack" : 17},
+    {"name" : "Moine", "hp" : 95, "defense": 9, "attack" : 19 },
+    {"name" : "Berserker", "hp" : 105, "defense": 6, "attack" : 23},
+    {"name" : "Chasseur", "hp" : 100, "defense": 11, "attack" : 16}
 ]
 
-MONSTRES = [
-    {"name": "Fishbone D (Hollow)", "attack": 12, "defense": 4, "hp": 55, "vitesse": 11},
-    {"name": "Grand Fisher", "attack": 15, "defense": 7, "hp": 80, "vitesse": 13},
-    {"name": "Menos Grande", "attack": 18, "defense": 15, "hp": 160, "vitesse": 6},
-    {"name": "Grimmjowl Jaegerjaquez", "attack": 24, "defense": 11, "hp": 130, "vitesse": 21},
-    {"name": "Mnoitra Gilga", "attack": 25, "defense": 15, "hp": 150, "vitesse": 12},
-    {"name": "Ulquiorra Cifer", "attack": 22, "defense": 18, "hp": 150, "vitesse": 15},
-    {"name": "Golem", "attack": 30, "defense": 25, "hp": 250},
-    {"name": "Vampire", "attack": 22, "defense": 12, "hp": 150},
-    {"name": "Loup-garou", "attack": 28, "defense": 18, "hp": 180},
-    {"name": "Squelette", "attack": 15, "defense": 7, "hp": 90}
+EnemyList = [
+    {"name" : "Goblin", "hp" : 50, "defense" : 5, "attack" : 10},
+    {"name" : "Orc", "hp" : 120, "defense": 8, "attack" : 20 },
+    {"name" : "Dragon", "hp" : 300, "defense": 20, "attack" : 35 },
+    {"name" : "Zombie", "hp" : 70, "defense": 6, "attack" : 12 },
+    {"name" : "Troll", "hp" : 200, "defense": 15, "attack" : 25},
+    {"name" : "Spectre",  "hp" : 100, "defense": 10, "attack" : 18},
+    {"name" : "Golem", "hp" : 250, "defense": 25, "attack" : 30 },
+    {"name" : "Vampire", "hp" : 150, "defense": 12, "attack" : 22 },
+    {"name" : "Loup-Garou", "hp" : 180, "defense": 18, "attack" : 28 },
+    {"name" : "Squelette", "hp" : 90, "defense": 7, "attack" : 15 }
 ]
 
-def init_db():
-    db[COL_CHARACTERS].drop()
-    db[COL_MONSTERS].drop()
+client = pymongo.MongoClient("mongodb://localhost:27017")
+database = client["game_db"]
 
-    db[COL_CHARACTERS].insert_many(PERSONNAGES)
-    db[COL_MONSTERS].insert_many(MONSTRES)
+Characters = database["characters"]
+Monsters = database["monsters"]
+Scores = database["scores"]
 
-    if COL_SCORES not in db.list_collection_names():
-        db.create_collection(COL_SCORES)
+Characters.drop()
+Monsters.drop()
 
-    print("Base de donnees initialisee avec succes !")
-
-if __name__ == "__main__":
-    init_db()
+Characters.insert_many(CharacterList)
+Monsters.insert_many(EnemyList)
