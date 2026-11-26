@@ -16,6 +16,9 @@ import random
 from charactere import Character
 from item import Item, Consumable, Equipable
 
+TEAM_SIZE = 3
+
+
 class Player:
     def __init__(self, name: str, team: list[Character] | None = None,
                  inventory: list[Item] | None = None, score: int = 0):
@@ -25,28 +28,29 @@ class Player:
         self.score = score
 
     def CreateTeam(self, characters: list[Character]) -> None:
-        self.team = list(characters)
+        self.team = list(characters)[:TEAM_SIZE]
 
-    def pickCharacter(self) -> Character | None:
+    def PickCharacter(self) -> Character | None:
         alive = [c for c in self.team if c.IsAlive()]
         if not alive:
             return None
         return random.choice(alive)
 
-    def isTeamAlive(self) -> bool:
+    def IsTeamAlive(self) -> bool:
         return any(c.IsAlive() for c in self.team)
 
 
-    def CheckInventory(self, item_name: str) -> Item | None:
-        if not self.inventory: 
+    def CheckInventory(self) -> None:
+        if not self.inventory:
             print("l'inventaire est vide.")
-            return None
-        for item in self.inventory: print(item.name)
-        return None
+            return
+        for item in self.inventory:
+            print(item)
 
-    def useItem(self, item: Item, target: Character) -> None:
-       if item not in self.inventory:
-           return
-       if isinstance(item, Consumable): return
-           item.Use(target)
-           self.inventory.remove(item)
+    def UseItem(self, item: Item, target: Character) -> None:
+        if item not in self.inventory:
+            return
+        if not isinstance(item, Consumable):
+            return
+        item.Use(target)
+        self.inventory.remove(item)
