@@ -1,37 +1,52 @@
-from
+# Entity : classe de base des combattants
+# 	constructeur (name, maxHp, attack, defense, hp)
+# 		si hp non fourni : hp = maxHp
+# 		_attack = attack, _defense = defense
+# 	attack (propriété) : renvoie _attack
+# 	defense (propriété) : renvoie _defense
+# 	IsAlive() : renvoie vrai si hp > 0
+# 	TakeDamage(amount) : réduire les hp
+# 		si hp passe sous 0 : hp = 0
+# 	Heal(amount) : augmenter les hp
+# 		si hp dépasse maxHp : hp = maxHp
+# 	Attack(target) : attaquer la cible
+# 		degats = max(1, attack - target.defense)
+# 		target.TakeDamage(degats)
+# 	PlayTurn() abstraite : à coder dans Enemy et Character
 
-class Entity():
-    def __init__(self,name:str,maxhp:int,attack:int,defense:int, hp:int):
+from abc import ABC, abstractmethod
+
+
+class Entity(ABC):
+    def __init__(self, name: str, maxHp: int, attack: int, defense: int,
+                 hp: int | None = None):
         self.name = name
-        self.maxhp = maxhp
-        self.hp = hp
-        self._attaque: int= attack
-        self._defense: int = defense
+        self.maxHp = maxHp
+        self.hp = maxHp if hp is None else hp
+        self._attack = attack
+        self._defense = defense
 
-@property
-def attack(self) -> int:
-        return self.attaque
+    @property
+    def attack(self) -> int:
+        return self._attack
 
-@property
-def defense(self) -> int:
-        return self.defense
+    @property
+    def defense(self) -> int:
+        return self._defense
 
-
-def islive(self) -> bool:
+    def IsAlive(self) -> bool:
         return self.hp > 0
 
-def TakeDamage(self, damage:int):
-        self.hp -= damage
-        if self.hp < 0:
-            self.hp = 0
+    def TakeDamage(self, amount: int) -> None:
+        self.hp = max(0, self.hp - max(0, amount))
 
-def Heal(self, amount:int):
-        self.hp += amount
+    def Heal(self, amount: int) -> None:
+        self.hp = min(self.maxHp, self.hp + max(0, amount))
 
-def Attack(self, target: "Entity"):
-        target.TakeDamage(self.attaque)
+    def Attack(self, target: "Entity") -> None:
+        damage = max(1, self.attack - target.defense)
+        target.TakeDamage(damage)
 
-def playTurn(self, target: "Entity"):
-        if self.is_alive():
-            self.Attack(target)
-
+    @abstractmethod
+    def PlayTurn(self) -> None:
+        raise NotImplementedError
