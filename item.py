@@ -1,0 +1,32 @@
+# Item : classe de base des objets (abstraite)
+# 	constructeur : name, description, dropRate, rarity, item_type, stats
+# 		dropRate = chance de drop en %
+# 		stats = dict des bonus (vide par défaut)
+# 	Equipable : classe vide, sert de type
+# 	Consumable :
+# 		Use(target) : soigner la cible avec stats["hp"]
+
+from abc import ABC
+
+from Entity import Entity
+
+
+class Item(ABC):
+    def __init__(self, name: str, description: str, dropRate: int,
+                 rarity: str, item_type: str,
+                 stats: dict[str, int] | None = None):
+        self.name = name
+        self.description = description
+        self.dropRate = dropRate
+        self.rarity = rarity
+        self.item_type = item_type
+        self.stats = stats if stats is not None else {}
+
+
+class Equipable(Item):
+    pass
+
+
+class Consumable(Item):
+    def Use(self, target: Entity) -> None:
+        target.Heal(self.stats.get("hp", 0))
