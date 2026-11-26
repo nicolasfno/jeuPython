@@ -13,34 +13,37 @@
 
 import random
 
-import Enemy
-from Entity import Entity
-class Vague:
-    def __init__(self, vague_actuel: int= 1, monstres: list[Enemy] | None = None):
-        self.vague_actuel = vague_actuel
-        self.monstres = monstres if monstres is not None else []
+from enemy import Enemy
 
-    def PickEnemies(self, pool: list[Enemy]) -> None:
+
+class Vague:
+    def __init__(self, vague_actuel: int = 1,
+                 monsters: list[Enemy] | None = None):
+        self.vague_actuel = vague_actuel
+        self.monsters = monsters if monsters is not None else []
+
+    def PickEnemies(self, vague: "Vague", pool: list[Enemy]) -> None:
         if not pool:
             return
-        self.monstres = [random.choice(pool)]
+        count = vague.GetDifficulty()
+        self.monsters = random.choices(pool, k=count)
 
-    def getDifficulty(self) -> int:
-        return (self.vague_actuel - 1)/ 5 + 1
+    def GetDifficulty(self) -> int:
+        return (self.vague_actuel - 1) // 5 + 1
 
-    def PlayVague(self, player: "player") -> bool:
-        while any(m.IsAlive() for m in self.monstres) and player.isTeamAlive():
+    def PlayVague(self, player: "Player") -> bool:
+        while any(m.IsAlive() for m in self.monsters) and player.IsTeamAlive():
             for character in [c for c in player.team if c.IsAlive()]:
                 target = self._first_monster_alive()
                 if target is None:
                     break
                 character.Attack(target)
-                for monster in [m for m in self.monstres if m.IsAlive()]:
-                    monster.PlayTurn(player.team)
-                return player.isTeamAlive()
+            for monster in [m for m in self.monsters if m.IsAlive()]:
+                monster.PlayTurn(player.team)
+        return player.IsTeamAlive()
 
     def _first_monster_alive(self) -> Enemy | None:
-        for monster in self.monstres:
+        for monster in self.monsters:
             if monster.IsAlive():
                 return monster
         return None
