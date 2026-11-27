@@ -4,7 +4,7 @@ from rich.columns import Columns
 from rich.layout import Layout
 from typing import Callable
 from affichage import Affichage
-from database.models import SaveDB, ScoreDB
+from model import SaveDB, ScoreDB
 
 
 OPTIONS_TOUR = ["Attaquer", "Utiliser un objet", "Passer"]

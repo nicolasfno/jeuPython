@@ -81,6 +81,7 @@ class SaveDB:
     equipe: List[CharacterSaveDB]
     monsters: List[MonsterSaveDB]
     inventaire: List["Item"]
+    vague_actuel: int = 1
 
     def __dict__(self):
         return {
@@ -88,7 +89,8 @@ class SaveDB:
             "score": self.score,
             "equipe": [char.__dict__() for char in self.equipe],
             "monsters": [mon.__dict__() for mon in self.monsters],
-            "inventaire": [item.name for item in self.inventaire]
+            "inventaire": [item.name for item in self.inventaire],
+            "vague_actuel": self.vague_actuel
         }
 
 

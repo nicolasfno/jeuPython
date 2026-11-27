@@ -1,4 +1,3 @@
-
 from typing import Callable, List
 from rich.panel import Panel
 from rich.text import Text
