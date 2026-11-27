@@ -4,8 +4,8 @@
 # 		dropables = objets qui peuvent tomber (vide par défaut)
 # 	DropLoot() : renvoyer le butin
 # 		Pour chaque item de dropables :
-# 			jet = random entre 1 et 100
-# 			si jet <= item.dropRate : ajouter au butin
+# 			chance = random entre 0 et 1
+# 			si chance <= item.dropRate : ajouter au butin
 # 	PlayTurn(targets) : tour du monstre
 # 		alive = cibles vivantes
 # 		si alive vide : rien
@@ -18,15 +18,15 @@ from item import Item
 
 
 class Enemy(Entity):
-    def __init__(self, name: str, maxHp: int, attack: int, defense: int,
+    def __init__(self, name: str, max_hp: int, attack: int, defense: int,
                  dropables: list[Item] | None = None, hp: int | None = None):
-        super().__init__(name, maxHp, attack, defense, hp)
+        super().__init__(name, max_hp, attack, defense, hp)
         self.dropables = dropables if dropables is not None else []
 
     def DropLoot(self) -> list[Item]:
         loot = []
         for item in self.dropables:
-            if random.randint(1, 100) <= item.dropRate:
+            if random.random() <= item.dropRate:
                 loot.append(item)
         return loot
 

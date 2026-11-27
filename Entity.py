@@ -1,5 +1,5 @@
 # Entity : classe de base des combattants
-# 	constructeur (name, maxHp, attack, defense, hp)
+# 	constructeur (name, max_hp, attack, defense, hp)
 # 		si hp non fourni : hp = maxHp
 # 		_attack = attack, _defense = defense
 # 	attack (propriété) : renvoie _attack
@@ -18,11 +18,11 @@ from abc import ABC, abstractmethod
 
 
 class Entity(ABC):
-    def __init__(self, name: str, maxHp: int, attack: int, defense: int,
+    def __init__(self, name: str, max_hp: int, attack: int, defense: int,
                  hp: int | None = None):
         self.name = name
-        self.maxHp = maxHp
-        self.hp = maxHp if hp is None else hp
+        self.maxHp = max_hp
+        self.hp = max_hp if hp is None else hp
         self._attack = attack
         self._defense = defense
 
