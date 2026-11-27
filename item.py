@@ -22,6 +22,9 @@ class Item(ABC):
         self.item_type = item_type
         self.stats = stats if stats is not None else {}
 
+    def __str__(self) -> str:
+        return f"{self.name} ({self.rarity})"
+
 
 class Equipable(Item):
     pass

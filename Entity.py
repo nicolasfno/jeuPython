@@ -26,6 +26,10 @@ class Entity(ABC):
         self._attack = attack
         self._defense = defense
 
+    def __str__(self) -> str:
+        return (f"{self.name} - HP : {self.hp}/{self.maxHp} "
+                f"- ATK : {self.attack} - DEF : {self.defense}")
+
     @property
     def attack(self) -> int:
         return self._attack

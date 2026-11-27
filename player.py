@@ -27,6 +27,9 @@ class Player:
         self.inventory = inventory if inventory is not None else []
         self.score = score
 
+    def __str__(self) -> str:
+        return f"{self.name} - Score : {self.score}"
+
     def CreateTeam(self, characters: list[Character]) -> None:
         self.team = list(characters)[:TEAM_SIZE]
 
